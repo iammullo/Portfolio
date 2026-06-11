@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mullo — Senior Developer & Creative Designer</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons for high-end UI design -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Inter & Space Grotesk for ultra-modern cyber-editorial aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            brandBg: 'var(--color-bg)',
+            brandText: 'var(--color-text)',
+            brandAccent1: 'var(--color-accent1)',
+            brandAccent2: 'var(--color-accent2)',
+            brandCard: 'var(--color-card)',
+            brandMuted: 'var(--color-muted)',
+            brandBorder: 'var(--color-border)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 1. Obsidian Violet (Default Black Theme with Electric Cyber Accents) */
+    :root, [data-palette="obsidian"] {
+      --color-bg: #050507;
+      --color-text: #F8FAFC;
+      --color-accent1: #8B5CF6; /* Electric Violet */
+      --color-accent2: #06B6D4; /* Cyber Cyan */
+      --color-card: #0F0F13;
+      --color-muted: #94A3B8;
+      --color-border: #1E293B;
+    }
+
+    /* 2. Cyber Emerald (Dark Graphite with Mint Green Accents) */
+    [data-palette="emerald"] {
+      --color-bg: #060807;
+      --color-text: #F1F5F9;
+      --color-accent1: #10B981; /* High-tech Mint */
+      --color-accent2: #10B981; /* Synchronized Mint */
+      --color-card: #0E1110;
+      --color-muted: #829A90;
+      --color-border: #1C2421;
+    }
+
+    /* 3. Crimson Stealth (Absolute Black with Hot Red Accents) */
+    [data-palette="crimson"] {
+      --color-bg: #030303;
+      --color-text: #FAFAFA;
+      --color-accent1: #EF4444; /* Alert Red */
+      --color-accent2: #F59E0B; /* Amber */
+      --color-card: #0F0909;
+      --color-muted: #9CA3AF;
+      --color-border: #2A1515;
+    }
+
+    /* Smooth CSS Transitions for ultra-refined dark mode swapping */
+    body {
+      transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease, border-color 0.4s ease;
+    }
+    
+    .glow-hover {
+      transition: all 0.3s ease;
+    }
+    .glow-hover:hover {
+      border-color: var(--color-accent1);
+      box-shadow: 0 0 15px -3px var(--color-accent1);
+    }
+  </style>
+</head>
+<body class="bg-brandBg text-brandText font-sans selection:bg-brandAccent1 selection:text-black overflow-x-hidden">
+
+  <!-- Header & Navigation -->
+  <header class="sticky top-0 z-50 bg-brandBg/80 backdrop-blur-md border-b border-brandBorder transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo / Name -->
+      <a href="#hero" class="flex items-center space-x-3 group">
+        <span class="font-display text-2xl font-bold tracking-tight hover:text-brandAccent1 transition-colors duration-200">
+          Mullo<span class="text-brandAccent1">_</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+        <a href="#about" class="text-brandMuted hover:text-brandText transition-colors duration-200 relative group py-2">
+          // About
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandAccent1 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#skills" class="text-brandMuted hover:text-brandText transition-colors duration-200 relative group py-2">
+          // Skills
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandAccent1 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#work" class="text-brandMuted hover:text-brandText transition-colors duration-200 relative group py-2">
+          // Selected Work
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandAccent1 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#contact" class="text-brandMuted hover:text-brandText transition-colors duration-200 relative group py-2">
+          // Contact
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brandAccent1 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Palette Selector & Action Button -->
+      <div class="flex items-center space-x-4">
+        <!-- Palette Switcher Widget -->
+        <div class="bg-brandCard p-1 rounded-full border border-brandBorder flex space-x-1.5 px-2 py-1.5">
+          <button onclick="setPalette('obsidian')" title="Obsidian Violet" class="w-4 h-4 rounded-full bg-[#8B5CF6] focus:outline-none transition-transform transform hover:scale-125 active:scale-95"></button>
+          <button onclick="setPalette('emerald')" title="Cyber Emerald" class="w-4 h-4 rounded-full bg-[#10B981] focus:outline-none transition-transform transform hover:scale-125 active:scale-95"></button>
+          <button onclick="setPalette('crimson')" title="Crimson Stealth" class="w-4 h-4 rounded-full bg-[#EF4444] focus:outline-none transition-transform transform hover:scale-125 active:scale-95"></button>
+        </div>
+
+        <a href="#contact" class="hidden sm:inline-block bg-brandText text-brandBg px-5 py-2.5 rounded-lg font-bold hover:bg-brandAccent1 hover:text-brandText transition-all duration-200 text-xs uppercase tracking-widest">
+          Initiate Talk
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-brandBorder bg-brandCard text-brandText" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brandBg/95 backdrop-blur-lg border-t border-brandBorder px-4 pt-4 pb-6 space-y-3 transition-all duration-300">
+      <a href="#about" class="block py-3 px-4 rounded-lg bg-brandCard/50 border border-brandBorder font-medium">// About</a>
+      <a href="#skills" class="block py-3 px-4 rounded-lg bg-brandCard/50 border border-brandBorder font-medium">// Skills</a>
+      <a href="#work" class="block py-3 px-4 rounded-lg bg-brandCard/50 border border-brandBorder font-medium">// Selected Work</a>
+      <a href="#contact" class="block py-3 px-4 rounded-lg bg-brandCard/50 border border-brandBorder font-medium">// Contact</a>
+      <a href="#contact" class="block text-center py-3 px-4 bg-brandAccent1 text-brandText rounded-lg font-bold uppercase tracking-widest">Hire Mullo</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative py-16 md:py-28 overflow-hidden border-b border-brandBorder">
+    <!-- Sophisticated cyber-dot background -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(var(--color-border) 1px, transparent 1px); background-size: 20px 20px;"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center space-x-2 bg-brandCard border border-brandBorder px-3.5 py-1 rounded-full">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandAccent1 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-brandAccent1"></span>
+            </span>
+            <span class="text-xs font-mono uppercase tracking-widest text-brandMuted">Operational status: Available</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold font-display leading-tight tracking-tight">
+            I build the <span class="text-transparent bg-clip-text bg-no-repeat" style="background-image: none; background-color: var(--color-accent1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">aesthetic architecture</span> of modern software.
+          </h1>
+
+          <p class="text-base sm:text-lg text-brandMuted max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+            My name is <span class="text-brandText font-semibold font-display">Mullo</span>. I am a specialized interface engineer crafting blazing-fast digital infrastructure with clean typographic systems.
+          </p>
+
+          <!-- Action Commands -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+            <a href="#work" class="w-full sm:w-auto bg-brandCard text-brandText px-8 py-3.5 rounded-lg border border-brandBorder font-bold text-center glow-hover flex items-center justify-center space-x-2 text-sm tracking-wide">
+              <span>Inspect Systems</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="w-full sm:w-auto bg-brandText text-brandBg px-8 py-3.5 rounded-lg font-bold text-center hover:bg-brandAccent2 hover:text-brandBg transition-all duration-200 text-sm tracking-wide flex items-center justify-center space-x-2">
+              <span>Secure Booking</span>
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Refined Micro Stack Tracker -->
+          <div class="pt-8 space-y-2">
+            <p class="text-[10px] font-mono tracking-widest text-brandMuted">CORE COMPILERS & ENVIRONMENTS</p>
+            <div class="flex flex-wrap justify-center lg:justify-start gap-1.5">
+              <span class="bg-brandCard border border-brandBorder/60 px-3 py-1 text-xs font-mono text-brandMuted rounded">TSX / ES6+</span>
+              <span class="bg-brandCard border border-brandBorder/60 px-3 py-1 text-xs font-mono text-brandMuted rounded">React Server Components</span>
+              <span class="bg-brandCard border border-brandBorder/60 px-3 py-1 text-xs font-mono text-brandMuted rounded">Tailwind CSS</span>
+              <span class="bg-brandCard border border-brandBorder/60 px-3 py-1 text-xs font-mono text-brandMuted rounded">Figma Vector Engine</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modern Cyber Workspace SVG -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[420px] aspect-square bg-brandCard rounded-xl border border-brandBorder p-6 transition-all duration-300 hover:border-brandAccent1/40">
+            <!-- Modern Neon Tech Workstation SVG -->
+            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <!-- Grid Backdrop in the illustration -->
+              <rect x="20" y="20" width="360" height="360" rx="8" fill="#000" fill-opacity="0.3" stroke="var(--color-border)" stroke-width="1.5" />
+              
+              <!-- Subtle glow circles (using flat design opacities to mimic glows without gradients) -->
+              <circle cx="200" cy="180" r="100" fill="var(--color-accent1)" fill-opacity="0.04" />
+              <circle cx="200" cy="180" r="60" fill="var(--color-accent2)" fill-opacity="0.04" />
+
+              <!-- Cybernetic Plant on Desk (Highly stylized flat geometry) -->
+              <path d="M320 250 L340 180 L325 250" stroke="var(--color-accent1)" stroke-width="3" stroke-linecap="round" />
+              <path d="M325 250 L310 195 L322 250" stroke="var(--color-accent2)" stroke-width="3" stroke-linecap="round" />
+              <!-- Pot -->
+              <path d="M310 250 H340 L335 285 H315 Z" fill="var(--color-border)" stroke="var(--color-border)" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- Ultra-thin Floating Tech Screen -->
+              <rect x="70" y="110" width="260" height="150" rx="6" fill="#050505" stroke="var(--color-border)" stroke-width="2" />
+              <!-- Stand -->
+              <path d="M185 260 L180 295 H220 L215 260 Z" fill="#121214" stroke="var(--color-border)" stroke-width="2" />
+              
+              <!-- Screen Interface Layout (Absolute minimal wireframe style) -->
+              <rect x="80" y="120" width="10" height="10" rx="2" fill="var(--color-accent1)" />
+              <rect x="96" y="123" width="60" height="4" rx="2" fill="var(--color-border)" />
+              <line x1="80" y1="140" x2="320" y2="140" stroke="var(--color-border)" stroke-width="1" />
+              
+              <!-- Code Simulation Blocks -->
+              <rect x="85" y="155" width="120" height="6" rx="3" fill="var(--color-accent2)" fill-opacity="0.8" />
+              <rect x="85" y="168" width="180" height="6" rx="3" fill="var(--color-muted)" fill-opacity="0.5" />
+              <rect x="85" y="181" width="90" height="6" rx="3" fill="var(--color-accent1)" fill-opacity="0.8" />
+              <rect x="85" y="194" width="140" height="6" rx="3" fill="var(--color-border)" />
+
+              <!-- Futuristic floating badge -->
+              <circle cx="270" cy="190" r="28" fill="#09090B" stroke="var(--color-accent1)" stroke-width="2" />
+              <text x="270" y="194" fill="var(--color-accent1)" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">&lt;DEV&gt;</text>
+
+              <!-- Sleek mechanical keyboard -->
+              <rect x="130" y="305" width="140" height="12" rx="3" fill="#0E0F11" stroke="var(--color-border)" stroke-width="2" />
+              <line x1="145" y1="311" x2="255" y2="311" stroke="var(--color-muted)" stroke-dasharray="3 3" stroke-width="2" />
+
+              <!-- Minimalist Coffee Flask -->
+              <rect x="90" y="280" width="20" height="35" rx="4" fill="#0E0F11" stroke="var(--color-border)" stroke-width="2" />
+              <rect x="90" y="290" width="20" height="8" fill="var(--color-accent2)" />
+            </svg>
+
+            <!-- Playful modern tag -->
+            <span class="absolute -bottom-3 right-4 bg-[#000] border border-brandBorder font-mono text-[10px] tracking-widest text-brandAccent1 px-3 py-1 rounded-md shadow-lg">
+              SYSTEM v4.11 // ACTIVE
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bio / About Section -->
+  <section id="about" class="py-20 border-b border-brandBorder bg-brandCard/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Text Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="flex items-center space-x-2">
+            <span class="h-1 w-6 bg-brandAccent1 rounded-full"></span>
+            <span class="text-xs font-mono uppercase tracking-widest text-brandMuted">SYSTEM CREDENTIALS</span>
+          </div>
+          
+          <h2 class="text-3xl sm:text-5xl font-bold font-display tracking-tight">
+            Designed for functional speed. Hardcoded for precision.
+          </h2>
+
+          <p class="text-brandMuted text-base sm:text-lg leading-relaxed font-light">
+            I approach development as the absolute alignment of structure and art. No clutter. No slow components. Just highly performant, accessible web systems tailored to elevate digital systems.
+          </p>
+          
+          <p class="text-brandMuted text-base sm:text-lg leading-relaxed font-light">
+            My development process is built upon standard-setting design system foundations, ensuring seamless engineering handover and bulletproof responsiveness.
+          </p>
+
+          <!-- Refined minimal metric tracker -->
+          <div class="grid grid-cols-2 gap-4 pt-4">
+            <div class="bg-brandCard p-5 rounded-lg border border-brandBorder">
+              <p class="text-2xl sm:text-3xl font-display font-bold text-brandAccent1">05+</p>
+              <p class="text-[10px] font-mono uppercase tracking-widest text-brandMuted mt-1">Years Production Engineering</p>
+            </div>
+            <div class="bg-brandCard p-5 rounded-lg border border-brandBorder">
+              <p class="text-2xl sm:text-3xl font-display font-bold text-brandAccent2">40+</p>
+              <p class="text-[10px] font-mono uppercase tracking-widest text-brandMuted mt-1">Production Terminals Shipped</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Architecture Interactive Panel -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-[#000] p-6 rounded-lg border border-brandBorder">
+            <h3 class="font-display text-lg font-bold mb-4 flex items-center space-x-2 text-brandAccent1">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+              <span class="font-mono text-sm tracking-widest">ENGINE_PIPELINES_</span>
+            </h3>
+            
+            <div class="space-y-4 font-sans text-sm">
+              <div class="border-b border-brandBorder/30 pb-3">
+                <h4 class="font-bold text-brandText uppercase tracking-wide flex items-center space-x-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brandAccent1"></span>
+                  <span>1. Atomic Design Systems</span>
+                </h4>
+                <p class="text-brandMuted text-xs mt-1 leading-relaxed">Developing consistent component hierarchies with CSS properties tied to atomic spatial layout rules.</p>
+              </div>
+              <div class="border-b border-brandBorder/30 pb-3">
+                <h4 class="font-bold text-brandText uppercase tracking-wide flex items-center space-x-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brandAccent2"></span>
+                  <span>2. Semantic Engine Construction</span>
+                </h4>
+                <p class="text-brandMuted text-xs mt-1 leading-relaxed">Ensuring 100% accessible elements complying with global search ranking & screen reader standards.</p>
+              </div>
+              <div>
+                <h4 class="font-bold text-brandText uppercase tracking-wide flex items-center space-x-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brandAccent1"></span>
+                  <span>3. High-Fidelity Compiling</span>
+                </h4>
+                <p class="text-brandMuted text-xs mt-1 leading-relaxed">Optimizing assets, payload, dynamic rendering loops, and modular script distribution workflows.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic CTA element -->
+          <div class="bg-brandCard p-6 rounded-lg border border-brandBorder relative overflow-hidden group">
+            <div class="absolute right-0 bottom-0 opacity-5 transform translate-x-4 translate-y-4 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="file-text" class="w-48 h-48"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-1">Verify Operational Credentials</h3>
+            <p class="text-xs text-brandMuted mb-4">Export compiled capabilities dossier in dynamic PDF structure.</p>
+            <button onclick="downloadResume()" class="inline-flex items-center space-x-2 bg-brandText text-brandBg px-4 py-2 rounded font-bold text-xs hover:bg-brandAccent1 hover:text-brandText transition-all">
+              <i data-lucide="binary" class="w-3.5 h-3.5"></i>
+              <span>COMPILE_CV.PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Skills Section -->
+  <section id="skills" class="py-20 border-b border-brandBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+        <div class="inline-flex items-center space-x-2 bg-brandCard border border-brandBorder px-3.5 py-1 rounded-full">
+          <span class="text-[10px] font-mono tracking-widest text-brandAccent1">SKILL_CLASSIFICATIONS_</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-bold font-display tracking-tight">
+          System Core Capacities
+        </h2>
+        <p class="text-brandMuted font-light text-sm sm:text-base">
+          Select any system category to display corresponding production structures in featured creations below.
+        </p>
+      </div>
+
+      <!-- Skill Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Frontend Dev Card -->
+        <div onclick="selectSkillFilter('frontend')" class="cursor-pointer group bg-brandCard p-8 rounded-xl border border-brandBorder hover:border-brandAccent1 transition-all duration-300">
+          <div class="w-10 h-10 rounded bg-[#000] border border-brandBorder flex items-center justify-center text-brandAccent1 mb-6">
+            <i data-lucide="terminal" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2 group-hover:text-brandAccent1 transition-colors">// Frontend Systems</h3>
+          <p class="text-brandMuted text-xs leading-relaxed mb-6">
+            Engineered modular layouts focused on bundle budgets, responsive state lifecycles, and low frame rate drops.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="bg-[#000] border border-brandBorder/60 px-2 py-0.5 text-[10px] font-mono rounded text-brandMuted">React / Next.js</span>
+            <span class="bg-[#000] border border-brandBorder/60 px-2 py-0.5 text-[10px] font-mono rounded text-brandMuted">TSX</span>
+            <span class="bg-[#000] border border-brandBorder/60 px-2 py-0.5 text-[10px] font-mono rounded text-brandMuted">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <!-- UI/UX & Brand Card -->
+        <div onclick="selectSkillFilter('design')" class="cursor-pointer group bg-brandCard p-8 rounded-xl border border-brandBorder hover:border-brandAccent1 transition-all duration-300">
+          <div class="w-10 h-10 rounded bg-[#000] border border-brandBorder flex items-center justify-center text-brandAccent2 mb-6">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2 group-hover:text-brandAccent1 transition-colors">// UI/UX Layouts</h3>
+          <p class="text-brandMuted text-xs leading-relaxed mb-6">
+            Crafted responsive layout models, typographic grid alignments, and high fidelity interactive mock representations.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="bg-[#000] border border-brandBorder/60 px-2 py-0.5 text-[10px] font-mono rounded text-brandMuted">Figma Architect</span>
+            <span class="bg-[#000] border border-brandBorder/60 px-2 py-0.5 text-[10px] font-mono rounded text-brandMuted">Fluid Grids</span>
+            <span class="bg-[#000] border border-brandBorder/60 px-2 py-0.5 text-[10px] font-mono rounded text-brandMuted">Vector Graphics</span>
+          </div>
+        </div>
+
+        <!-- Backend & Tooling -->
+        <div onclick="selectSkillFilter('backend')" class="cursor-pointer group bg-brandCard p-8 rounded-xl border border-brandBorder hover:border-brandAccent1 transition-all duration-300">
+          <div class="w-10 h-10 rounded bg-[#000] border border-brandBorder flex items-center justify-center text-brandText mb-6">
+            <i data-lucide="hard-drive" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2 group-hover:text-brandAccent1 transition-colors">// API Integration</h3>
+          <p class="text-brandMuted text-xs leading-relaxed mb-6">
+            Formulating backend node databases, custom relational data queries, and secure API transport networks.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="bg-[#000] border border-brandBorder/60 px-2 py-0.5 text-[10px] font-mono rounded text-brandMuted">Node.js / REST</span>
+            <span class="bg-[#000] border border-brandBorder/60 px-2 py-0.5 text-[10px] font-mono rounded text-brandMuted">PostgreSQL</span>
+            <span class="bg-[#000] border border-brandBorder/60 px-2 py-0.5 text-[10px] font-mono rounded text-brandMuted">Security Handlers</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Selected Work Section -->
+  <section id="work" class="py-20 border-b border-brandBorder bg-brandCard/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div class="space-y-4">
+          <div class="flex items-center space-x-2">
+            <span class="h-1 w-6 bg-brandAccent2 rounded-full"></span>
+            <span class="text-xs font-mono uppercase tracking-widest text-brandMuted">SHIPPED_BUILDS_</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-bold font-display tracking-tight">Interactive Deployments</h2>
+        </div>
+
+        <!-- Filter Buttons (Sleek Dark Minimalist) -->
+        <div class="flex flex-wrap gap-2 mt-6 md:mt-0 font-mono text-xs">
+          <button onclick="filterProjects('all')" id="filter-all" class="filter-btn active bg-brandText text-brandBg px-4 py-2 rounded border border-brandBorder transition-all duration-200">
+            ALL
+          </button>
+          <button onclick="filterProjects('frontend')" id="filter-frontend" class="filter-btn bg-brandCard text-brandMuted px-4 py-2 rounded border border-brandBorder hover:text-brandText transition-all duration-200">
+            FRONTEND
+          </button>
+          <button onclick="filterProjects('design')" id="filter-design" class="filter-btn bg-brandCard text-brandMuted px-4 py-2 rounded border border-brandBorder hover:text-brandText transition-all duration-200">
+            UI_UX
+          </button>
+          <button onclick="filterProjects('backend')" id="filter-backend" class="filter-btn bg-brandCard text-brandMuted px-4 py-2 rounded border border-brandBorder hover:text-brandText transition-all duration-200">
+            FULL_STACK
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Showcase Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+        
+        <!-- Project 1 -->
+        <div class="project-item group bg-brandCard rounded-xl border border-brandBorder overflow-hidden transition-all duration-300 hover:border-brandAccent1" data-category="frontend">
+          <!-- Illustration Box -->
+          <div class="p-6 bg-[#000]/60 border-b border-brandBorder flex items-center justify-center relative overflow-hidden h-64">
+            <!-- Project Vector Mock -->
+            <svg viewBox="0 0 400 200" fill="none" class="w-full h-full max-w-[300px]">
+              <rect x="10" y="20" width="380" height="160" rx="6" fill="#0E0F11" stroke="var(--color-border)" stroke-width="2"/>
+              <rect x="25" y="40" width="350" height="24" rx="4" fill="var(--color-border)" />
+              <circle cx="45" cy="52" r="4" fill="var(--color-accent1)"/>
+              <rect x="65" y="50" width="120" height="4" rx="2" fill="var(--color-muted)" fill-opacity="0.5"/>
+              <!-- Chart visual representation -->
+              <path d="M40 140 L100 100 L160 125 L220 75 L280 115 L340 55" stroke="var(--color-accent1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="340" cy="55" r="5" fill="var(--color-accent1)" stroke="#0E0F11" stroke-width="2"/>
+            </svg>
+            <div class="absolute top-4 left-4 bg-brandAccent1 text-black font-mono text-[10px] font-bold px-2.5 py-1 rounded">
+              NEXT.JS + VIS_LABS
+            </div>
+          </div>
+          
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono tracking-wider text-brandAccent2">// DATA VISUALIZATION</span>
+              <span class="text-xs text-brandMuted font-mono">2026.03</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold group-hover:text-brandAccent1 transition-colors">Vortex Analytics Dashboard</h3>
+            <p class="text-brandMuted text-xs leading-relaxed">
+              Real-time server telemetry tracking API cluster traffic throughput, layout conversions, and latency matrix arrays.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-brandBorder/30">
+              <div class="flex space-x-1.5">
+                <span class="text-[10px] font-mono bg-[#000] border border-brandBorder px-2.5 py-0.5 rounded text-brandMuted">React</span>
+                <span class="text-[10px] font-mono bg-[#000] border border-brandBorder px-2.5 py-0.5 rounded text-brandMuted">ChartJS</span>
+              </div>
+              <button onclick="openDemoModal('Vortex Analytics Dashboard')" class="text-xs font-mono text-brandAccent1 hover:underline flex items-center space-x-1">
+                <span>EXECUTE_SANDBOX_</span>
+                <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-item group bg-brandCard rounded-xl border border-brandBorder overflow-hidden transition-all duration-300 hover:border-brandAccent1" data-category="design">
+          <!-- Illustration Box -->
+          <div class="p-6 bg-[#000]/60 border-b border-brandBorder flex items-center justify-center relative overflow-hidden h-64">
+            <svg viewBox="0 0 400 200" fill="none" class="w-full h-full max-w-[300px]">
+              <circle cx="200" cy="100" r="70" stroke="var(--color-border)" stroke-width="2" stroke-dasharray="6 6"/>
+              <!-- Overlapping design tools graphics -->
+              <rect x="150" y="70" width="100" height="60" rx="4" fill="#0E0F11" stroke="var(--color-accent1)" stroke-width="2" transform="rotate(-10 200 100)"/>
+              <circle cx="200" cy="100" r="24" fill="var(--color-bg)" stroke="var(--color-border)" stroke-width="2" />
+              <path d="M190 100 H210 M200 90 V110" stroke="var(--color-accent2)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="absolute top-4 left-4 bg-brandAccent2 text-brandBg font-mono text-[10px] font-bold px-2.5 py-1 rounded">
+              FIGMA ATOMIC KIT
+            </div>
+          </div>
+
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono tracking-wider text-brandAccent2">// SYSTEMS ENGINEERING</span>
+              <span class="text-xs text-brandMuted font-mono">2025.11</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold group-hover:text-brandAccent1 transition-colors">Nova Design System</h3>
+            <p class="text-brandMuted text-xs leading-relaxed">
+              Consolidated library containing responsive spacing rules, multi-mode typographical scales, and tokenized state definitions.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-brandBorder/30">
+              <div class="flex space-x-1.5">
+                <span class="text-[10px] font-mono bg-[#000] border border-brandBorder px-2.5 py-0.5 rounded text-brandMuted">Design Token</span>
+                <span class="text-[10px] font-mono bg-[#000] border border-brandBorder px-2.5 py-0.5 rounded text-brandMuted">Atomic CSS</span>
+              </div>
+              <button onclick="openDemoModal('Nova Design System')" class="text-xs font-mono text-brandAccent1 hover:underline flex items-center space-x-1">
+                <span>VIEW_TOKENS_</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-item group bg-brandCard rounded-xl border border-brandBorder overflow-hidden transition-all duration-300 hover:border-brandAccent1" data-category="backend">
+          <!-- Illustration Box -->
+          <div class="p-6 bg-[#000]/60 border-b border-brandBorder flex items-center justify-center relative overflow-hidden h-64">
+            <svg viewBox="0 0 400 200" fill="none" class="w-full h-full max-w-[300px]">
+              <!-- Server Blocks Stack -->
+              <rect x="80" y="30" width="240" height="34" rx="4" fill="#0E0F11" stroke="var(--color-border)" stroke-width="2"/>
+              <circle cx="105" cy="47" r="5" fill="var(--color-accent2)"/>
+              <rect x="130" y="44" width="100" height="4" rx="2" fill="var(--color-border)"/>
+
+              <rect x="80" y="80" width="240" height="34" rx="4" fill="#0E0F11" stroke="var(--color-border)" stroke-width="2"/>
+              <circle cx="105" cy="97" r="5" fill="var(--color-accent1)"/>
+              <rect x="130" y="94" width="100" height="4" rx="2" fill="var(--color-border)"/>
+
+              <rect x="80" y="130" width="240" height="34" rx="4" fill="#0E0F11" stroke="var(--color-border)" stroke-width="2"/>
+              <circle cx="105" cy="147" r="5" fill="var(--color-accent2)"/>
+              <rect x="130" y="144" width="100" height="4" rx="2" fill="var(--color-border)"/>
+            </svg>
+            <div class="absolute top-4 left-4 bg-brandText text-brandBg font-mono text-[10px] font-bold px-2.5 py-1 rounded">
+              NODE SECURITY API
+            </div>
+          </div>
+
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono tracking-wider text-brandAccent2">// SECURE AUTH GATE</span>
+              <span class="text-xs text-brandMuted font-mono">2026.01</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold group-hover:text-brandAccent1 transition-colors">SecureGate Auth Engine</h3>
+            <p class="text-brandMuted text-xs leading-relaxed">
+              Encrypted authorization microservice featuring automatic IP throttling protocols and token revocation cycles.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-brandBorder/30">
+              <div class="flex space-x-1.5">
+                <span class="text-[10px] font-mono bg-[#000] border border-brandBorder px-2.5 py-0.5 rounded text-brandMuted">NodeJS</span>
+                <span class="text-[10px] font-mono bg-[#000] border border-brandBorder px-2.5 py-0.5 rounded text-brandMuted">HMAC/SHA256</span>
+              </div>
+              <button onclick="openDemoModal('SecureGate Auth Engine')" class="text-xs font-mono text-brandAccent1 hover:underline flex items-center space-x-1">
+                <span>INSPECT_REPOS_</span>
+                <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-item group bg-brandCard rounded-xl border border-brandBorder overflow-hidden transition-all duration-300 hover:border-brandAccent1" data-category="frontend">
+          <!-- Illustration Box -->
+          <div class="p-6 bg-[#000]/60 border-b border-brandBorder flex items-center justify-center relative overflow-hidden h-64">
+            <svg viewBox="0 0 400 200" fill="none" class="w-full h-full max-w-[300px]">
+              <!-- Phone illustration -->
+              <rect x="140" y="10" width="120" height="180" rx="12" fill="#0E0F11" stroke="var(--color-border)" stroke-width="2"/>
+              <rect x="150" y="22" width="100" height="136" rx="6" fill="var(--color-bg)" stroke="var(--color-border)" stroke-width="1.5"/>
+              <line x1="185" y1="170" x2="215" y2="170" stroke="var(--color-border)" stroke-width="3" stroke-linecap="round"/>
+              <!-- UI items in mobile -->
+              <rect x="160" y="35" width="80" height="30" rx="3" fill="var(--color-accent1)" />
+              <rect x="160" y="75" width="50" height="4" rx="2" fill="var(--color-accent2)" />
+              <rect x="160" y="85" width="70" height="4" rx="2" fill="var(--color-border)" />
+            </svg>
+            <div class="absolute top-4 left-4 bg-brandAccent1 text-black font-mono text-[10px] font-bold px-2.5 py-1 rounded">
+              MOBILE UI ENGINE
+            </div>
+          </div>
+
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono tracking-wider text-brandAccent2">// MOBILE FIRST DESIGNS</span>
+              <span class="text-xs text-brandMuted font-mono">2025.08</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold group-hover:text-brandAccent1 transition-colors">Apex Fitness Tracking UI</h3>
+            <p class="text-brandMuted text-xs leading-relaxed">
+              Highly sensory, tactile layouts configured with buttery physical scroll simulation and zero latency animation hooks.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-brandBorder/30">
+              <div class="flex space-x-1.5">
+                <span class="text-[10px] font-mono bg-[#000] border border-brandBorder px-2.5 py-0.5 rounded text-brandMuted">Svelte</span>
+                <span class="text-[10px] font-mono bg-[#000] border border-brandBorder px-2.5 py-0.5 rounded text-brandMuted">Tailwind</span>
+              </div>
+              <button onclick="openDemoModal('Apex Fitness Tracking UI')" class="text-xs font-mono text-brandAccent1 hover:underline flex items-center space-x-1">
+                <span>EXECUTE_SANDBOX_</span>
+                <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Contact Section -->
+  <section id="contact" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Info Column -->
+        <div class="lg:col-span-5 space-y-8">
+          <div class="space-y-4">
+            <div class="flex items-center space-x-2">
+              <span class="h-1 w-6 bg-brandAccent1 rounded-full"></span>
+              <span class="text-xs font-mono uppercase tracking-widest text-brandMuted">ENCRYPTED_COMMS_</span>
+            </div>
+            <h2 class="text-4xl sm:text-5xl font-bold font-display tracking-tight">Begin deployment.</h2>
+            <p class="text-brandMuted text-base font-light leading-relaxed">
+              Have a precise, high-stakes development layout or core engineering challenge? Connect with my endpoint below to schedule a sandbox code review.
+            </p>
+          </div>
+
+          <!-- Contact Cards -->
+          <div class="space-y-4 text-sm">
+            <div class="bg-brandCard p-5 rounded-lg border border-brandBorder flex items-center space-x-4">
+              <div class="w-9 h-9 rounded bg-[#000] border border-brandBorder flex items-center justify-center text-brandAccent1 shrink-0">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[10px] font-mono tracking-widest text-brandMuted">SECURED ENDPOINT</p>
+                <a href="mailto:mullo@example.com" class="font-bold hover:text-brandAccent1 transition-colors">mullo@example.com</a>
+              </div>
+            </div>
+
+            <div class="bg-brandCard p-5 rounded-lg border border-brandBorder flex items-center space-x-4">
+              <div class="w-9 h-9 rounded bg-[#000] border border-brandBorder flex items-center justify-center text-brandAccent2 shrink-0">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[10px] font-mono tracking-widest text-brandMuted">BASED IN</p>
+                <p class="font-bold">San Francisco, CA (GMT-8)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="space-y-3">
+            <p class="text-[10px] font-mono tracking-widest text-brandMuted">EXTERNAL ROUTING NODES</p>
+            <div class="flex space-x-2.5">
+              <a href="#" class="w-10 h-10 bg-[#000] border border-brandBorder rounded flex items-center justify-center hover:border-brandAccent1 hover:text-brandAccent1 transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-[#000] border border-brandBorder rounded flex items-center justify-center hover:border-brandAccent1 hover:text-brandAccent1 transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-[#000] border border-brandBorder rounded flex items-center justify-center hover:border-brandAccent1 hover:text-brandAccent1 transition-colors">
+                <i data-lucide="terminal" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Form Column -->
+        <div class="lg:col-span-7">
+          <div class="bg-brandCard p-8 rounded-xl border border-brandBorder">
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Name Input -->
+                <div class="space-y-2">
+                  <label for="form-name" class="block text-xs font-mono tracking-wider uppercase text-brandMuted">YOUR_NAME</label>
+                  <input type="text" id="form-name" required placeholder="Alexander" class="w-full bg-[#000] border border-brandBorder rounded-md p-3 text-brandText placeholder-brandMuted/40 focus:outline-none focus:border-brandAccent1 transition-colors" />
+                </div>
+                <!-- Email Input -->
+                <div class="space-y-2">
+                  <label for="form-email" class="block text-xs font-mono tracking-wider uppercase text-brandMuted">YOUR_EMAIL</label>
+                  <input type="email" id="form-email" required placeholder="alex@company.com" class="w-full bg-[#000] border border-brandBorder rounded-md p-3 text-brandText placeholder-brandMuted/40 focus:outline-none focus:border-brandAccent1 transition-colors" />
+                </div>
+              </div>
+
+              <!-- Budget Choice (Flat Custom Radio) -->
+              <div class="space-y-2">
+                <label class="block text-xs font-mono tracking-wider uppercase text-brandMuted">PROJECT_BUDGET_TERMS</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                  <label class="flex items-center justify-between p-3 rounded-md border border-brandBorder bg-[#000] cursor-pointer hover:border-brandAccent1 transition-colors">
+                    <span class="font-mono text-xs">$10k - $25k</span>
+                    <input type="radio" name="budget" value="10k" class="accent-brandAccent1" checked />
+                  </label>
+                  <label class="flex items-center justify-between p-3 rounded-md border border-brandBorder bg-[#000] cursor-pointer hover:border-brandAccent1 transition-colors">
+                    <span class="font-mono text-xs">$25k - $50k</span>
+                    <input type="radio" name="budget" value="25k" class="accent-brandAccent1" />
+                  </label>
+                  <label class="flex items-center justify-between p-3 rounded-md border border-brandBorder bg-[#000] cursor-pointer hover:border-brandAccent1 transition-colors">
+                    <span class="font-mono text-xs">$50k+</span>
+                    <input type="radio" name="budget" value="50k" class="accent-brandAccent1" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Project Description -->
+              <div class="space-y-2">
+                <label for="form-message" class="block text-xs font-mono tracking-wider uppercase text-brandMuted">SCOPE_METRICS_AND_BRIEF</label>
+                <textarea id="form-message" required rows="4" placeholder="Detail system parameters, timeline limits..." class="w-full bg-[#000] border border-brandBorder rounded-md p-3 text-brandText placeholder-brandMuted/40 focus:outline-none focus:border-brandAccent1 transition-colors"></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="w-full bg-brandText text-brandBg p-3.5 rounded-md font-bold uppercase tracking-widest hover:bg-brandAccent1 hover:text-brandText transition-all duration-200 flex items-center justify-center space-x-2 text-xs">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>DISPATCH_ENCRYPTED_COMMS_</span>
+              </button>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Project Showcase Modal -->
+  <div id="demo-modal" class="fixed inset-0 z-50 bg-[#000]/90 flex items-center justify-center p-4 hidden backdrop-blur-sm transition-all duration-300">
+    <div class="bg-brandBg border border-brandBorder max-w-lg w-full rounded-xl shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="modal-container">
+      <div class="bg-[#000] text-brandText p-4 border-b border-brandBorder flex items-center justify-between">
+        <h3 class="font-mono text-xs font-bold tracking-widest text-brandAccent1" id="modal-title">SYSTEM_EXPLORATION_PROMPT</h3>
+        <button onclick="closeDemoModal()" class="w-6 h-6 rounded bg-brandCard text-brandMuted border border-brandBorder flex items-center justify-center hover:text-brandText transition-all">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-brandMuted text-xs leading-relaxed" id="modal-desc">
+          You are exploring the functional architecture of this build. In a production build, this trigger activates dynamic system environment integrations, analytical visual rendering modules, and interactive mock workflows.
+        </p>
+        <div class="bg-[#000] p-4 rounded border border-brandBorder">
+          <p class="text-[10px] font-mono tracking-widest text-brandMuted mb-2">Simulated Console Output</p>
+          <code class="text-xs font-mono text-brandAccent1 block overflow-x-auto whitespace-pre">
+            $ npm run init-sandbox --project="Mullo"<br>
+            [status] Initializing secured socket pipelines...<br>
+            [success] Terminal established successfully.
+          </code>
+        </div>
+        <button onclick="closeDemoModal()" class="w-full bg-brandText text-brandBg p-3 rounded font-bold uppercase tracking-wider hover:bg-brandAccent1 hover:text-brandText transition-all text-xs">
+          Terminate Terminal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Success Notification -->
+  <div id="success-toast" class="fixed bottom-6 right-6 z-50 bg-[#000] text-white px-5 py-4 rounded-lg border border-brandBorder shadow-2xl flex items-center space-x-3 max-w-xs transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="w-8 h-8 rounded bg-brandAccent1/20 text-brandAccent1 flex items-center justify-center shrink-0">
+      <i data-lucide="check" class="w-4 h-4"></i>
+    </div>
+    <div class="text-xs">
+      <h4 class="font-mono font-bold uppercase tracking-wider text-brandAccent1">SOCKET_ROUTED</h4>
+      <p class="text-brandMuted text-[11px] mt-0.5">Transmission successfully parsed.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#000] border-t border-brandBorder py-12 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <a href="#hero" class="font-display text-xl font-bold tracking-tight">Mullo<span class="text-brandAccent1">_</span></a>
+          <p class="text-xs text-brandMuted mt-1">&copy; 2026 Mullo. Crafted for structural performance metrics.</p>
+        </div>
+        
+        <!-- Palette indicators in footer -->
+        <div class="flex items-center space-x-3 text-xs text-brandMuted">
+          <span class="font-mono">SYS_THEME_STATUS:</span>
+          <span id="current-palette-lbl" class="font-mono font-bold text-brandAccent1 uppercase tracking-wider">Obsidian Violet</span>
+        </div>
+
+        <div class="flex space-x-6 text-xs font-mono">
+          <a href="#about" class="text-brandMuted hover:text-brandAccent1 transition-colors">// Bio</a>
+          <a href="#skills" class="text-brandMuted hover:text-brandAccent1 transition-colors">// Expertise</a>
+          <a href="#work" class="text-brandMuted hover:text-brandAccent1 transition-colors">// Code</a>
+          <a href="#contact" class="text-brandMuted hover:text-brandAccent1 transition-colors">// Root</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 1. Live Color Palette Swapping Handler
+    function setPalette(paletteName) {
+      document.documentElement.setAttribute('data-palette', paletteName);
+      
+      // Update label in footer
+      const label = document.getElementById('current-palette-lbl');
+      if (paletteName === 'obsidian') {
+        label.textContent = 'Obsidian Violet';
+        label.className = "font-mono font-bold text-[#8B5CF6] uppercase tracking-wider";
+      }
+      if (paletteName === 'emerald') {
+        label.textContent = 'Cyber Emerald';
+        label.className = "font-mono font-bold text-[#10B981] uppercase tracking-wider";
+      }
+      if (paletteName === 'crimson') {
+        label.textContent = 'Crimson Stealth';
+        label.className = "font-mono font-bold text-[#EF4444] uppercase tracking-wider";
+      }
+    }
+
+    // 2. Mobile Nav Drawer Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile nav on link click
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 3. Project Filter Logic
+    function filterProjects(category) {
+      // Manage active state of buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = "filter-btn bg-brandCard text-brandMuted px-4 py-2 rounded border border-brandBorder hover:text-brandText transition-all duration-200";
+      });
+
+      const activeBtn = document.getElementById(`filter-${category}`);
+      if (activeBtn) {
+        activeBtn.className = "filter-btn active bg-brandText text-brandBg px-4 py-2 rounded border border-brandBorder transition-all duration-200";
+      }
+
+      // Hide/Show project elements
+      const items = document.querySelectorAll('.project-item');
+      items.forEach(item => {
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    // 4. Connect Skills Card To Dynamic Filter (Visual Easter Egg!)
+    function selectSkillFilter(category) {
+      filterProjects(category);
+      // Smooth scroll to the works section to see filtered list
+      document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 5. Interactive Demo Modal Controller
+    const modal = document.getElementById('demo-modal');
+    const modalContainer = document.getElementById('modal-container');
+    const modalTitle = document.getElementById('modal-title');
+
+    function openDemoModal(projectName) {
+      modalTitle.textContent = `${projectName.toUpperCase()} // PORTAL`;
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modalContainer.classList.remove('scale-95', 'opacity-0');
+        modalContainer.classList.add('scale-100', 'opacity-100');
+      }, 50);
+    }
+
+    function closeDemoModal() {
+      modalContainer.classList.remove('scale-100', 'opacity-100');
+      modalContainer.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+
+    // 6. Contact Form Submission (Toast Notification System)
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('form-name').value;
+      const email = document.getElementById('form-email').value;
+      const message = document.getElementById('form-message').value;
+
+      if (name && email && message) {
+        // Show simulated Success Toast
+        const toast = document.getElementById('success-toast');
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        
+        // Clear input values
+        document.getElementById('contact-form').reset();
+
+        // Dismiss Toast after 4 seconds
+        setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 4000);
+      }
+    }
+
+    // 7. Interactive Resume Downloader simulator
+    function downloadResume() {
+      const toast = document.getElementById('success-toast');
+      const toastHeader = toast.querySelector('h4');
+      const toastParagraph = toast.querySelector('p');
+
+      // Swap contents temporary to showcase resume compilation
+      toastHeader.textContent = "COMPILING_CV_";
+      toastHeader.className = "font-mono font-bold uppercase tracking-wider text-brandAccent2";
+      toastParagraph.textContent = "Assembling credentials payload...";
+      
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+        
+        // Reset contents
+        setTimeout(() => {
+          toastHeader.textContent = "SOCKET_ROUTED";
+          toastHeader.className = "font-mono font-bold uppercase tracking-wider text-brandAccent1";
+          toastParagraph.textContent = "Transmission successfully parsed.";
+        }, 300);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
